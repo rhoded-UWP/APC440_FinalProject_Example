@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React and APIs | APC 440 Final Project Guide</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="/"><span aria-hidden="true">&#9728;&#65039;</span> APC 440 <span>Final Project Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/ideas">Ideas</a></li>
+        <li><a href="/front-end">Front end</a></li>
+        <li><a href="/claude">Claude</a></li>
+        <li><a href="/react" aria-current="page">React</a></li>
+        <li><a href="/database">Database</a></li>
+        <li><a href="/self-grader">Self-grader</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <p class="kicker">Step 4</p>
+    <h1>React and APIs</h1>
+    <p class="lead">In Modules 8 to 10 you built a weather app in React that pulled live data from a public API. Here are the reminders, whether your final project uses React or plain JavaScript.</p>
+
+    <div class="tip">
+      <p><strong>Good to know:</strong> React is optional for the final project. You can show the external API part of objective 6 with plain JavaScript and <code>fetch()</code>, the way this site does.</p>
+    </div>
+
+    <h2>React in five reminders</h2>
+    <div class="grid">
+      <div class="card"><h3>1. Components</h3><p>A component is a function that returns JSX. Name it with a capital letter, and give each component one job.</p></div>
+      <div class="card"><h3>2. Props</h3><p>Props pass data down from a parent to a child. A child never changes its props.</p></div>
+      <div class="card"><h3>3. State</h3><p><code>useState</code> holds data that changes, like the search box text. Keep state small and work out everything else from it.</p></div>
+      <div class="card"><h3>4. Events</h3><p>Handlers like <code>onClick</code> and <code>onChange</code> call the setter from <code>useState</code>, and React redraws the page.</p></div>
+      <div class="card"><h3>5. Lists need keys</h3><p>When you <code>map</code> over data, give each item a stable <code>key</code>, like its id, not its position in the list.</p></div>
+    </div>
+    <p>Want the full refresher? <a href="https://react.dev/learn/thinking-in-react" target="_blank" rel="noopener">Thinking in React on react.dev<span class="sr-only"> (opens in a new tab)</span></a> walks through these steps with one example, and <a href="https://www.w3schools.com/react/default.asp" target="_blank" rel="noopener">W3Schools React tutorial<span class="sr-only"> (opens in a new tab)</span></a> covers each topic with short exercises.</p>
+
+    <h2>Getting data from an API</h2>
+    <p>Every API request has four possible states, and your page should handle all four: <strong>loading</strong>, <strong>error</strong>, <strong>empty</strong>, and <strong>success</strong>. In React, a small custom hook keeps that logic out of your components:</p>
+    <span class="code-file">useForecast.js (React)</span>
+    <pre tabindex="0"><code>import { useEffect, useState } from 'react';
+
+export function useForecast(latitude, longitude) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let ignore = false;               // stops an old, slow answer from overwriting a new one
+    setLoading(true);
+    const url = 'https://api.open-meteo.com/v1/forecast'
+      + `?latitude=${latitude}&amp;longitude=${longitude}&amp;current=temperature_2m`;
+    fetch(url)
+      .then((res) =&gt; {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((json) =&gt; { if (!ignore) setData(json); })
+      .catch((err) =&gt; { if (!ignore) setError(err.message); })
+      .finally(() =&gt; { if (!ignore) setLoading(false); });
+    return () =&gt; { ignore = true; };
+  }, [latitude, longitude]);
+
+  return { data, error, loading };
+}</code></pre>
+
+    <h2>Try it live: an external API on this site</h2>
+    <p>This button uses plain JavaScript to ask Open-Meteo for the current weather in Platteville, Wisconsin. It is the external API evidence for objective 6 in my own slide deck.</p>
+    <div class="demo">
+      <p style="margin-top:0"><strong>Request:</strong> <code>GET https://api.open-meteo.com/v1/forecast</code></p>
+      <button type="button" class="button" id="weather-button">Get the current weather</button>
+      <div class="demo-output" id="weather-output" aria-live="polite"></div>
+    </div>
+    <span class="code-file">public/js/weather-demo.js</span>
+    <pre tabindex="0"><code>const url = 'https://api.open-meteo.com/v1/forecast'
+  + '?latitude=42.73&amp;longitude=-90.48'
+  + '&amp;current=temperature_2m,wind_speed_10m'
+  + '&amp;temperature_unit=fahrenheit&amp;wind_speed_unit=mph';
+
+const res = await fetch(url);
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+const data = await res.json();
+output.textContent = `${data.current.temperature_2m} °F, wind ${data.current.wind_speed_10m} mph`;</code></pre>
+
+    <h2>Your own API or someone else&rsquo;s?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Your own API</h3>
+        <p>Your Express routes, like <code>/api/recipes</code>. Call them with a path that starts with a slash, so the same code works on your computer and on Render.</p>
+        <p>This is the evidence for objective 1: the front end talks to the back end.</p>
+      </div>
+      <div class="card">
+        <h3>A public API</h3>
+        <p>Someone else&rsquo;s data, like Open-Meteo. Pick one that is free and needs no secret key. A key in browser code is visible to anyone who opens DevTools.</p>
+        <p>This is the external API evidence for objective 6.</p>
+      </div>
+    </div>
+
+    <div class="warn">
+      <p><strong>Watch out:</strong> If you build a React app with Vite and also have an Express API, they run on different ports on your computer, and the browser may block calls between them. Ask Claude to have Express serve your built React files (the <code>dist</code> folder), so the page and the API share one address. Then test it on Render, not just locally.</p>
+    </div>
+
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>APC 440 Web Development. An example final project by Dan Rhode, built with Node.js, Express, and Render Postgres.</p>
+      <p>Is the back end awake? <a href="/api/health">Check the server and database status</a>.</p>
+    </div>
+  </footer>
+  <script src="/js/weather-demo.js" type="module"></script>
+</body>
+</html>

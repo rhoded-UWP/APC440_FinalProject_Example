@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make your data survive | APC 440 Final Project Guide</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="/"><span aria-hidden="true">&#9728;&#65039;</span> APC 440 <span>Final Project Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/ideas">Ideas</a></li>
+        <li><a href="/front-end">Front end</a></li>
+        <li><a href="/claude">Claude</a></li>
+        <li><a href="/react">React</a></li>
+        <li><a href="/database" aria-current="page">Database</a></li>
+        <li><a href="/self-grader">Self-grader</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <p class="kicker">Step 5</p>
+    <h1>Make your data survive</h1>
+    <p class="lead">Remember lesson 6 in Module 13? A counter kept in memory dropped to zero every time the server restarted. A database is how your site remembers.</p>
+
+    <h2>Set up Render Postgres</h2>
+    <ol>
+      <li><strong>Reuse your Module 13 database if you can.</strong> Render allows only one free Postgres database per workspace, so add a new table to the database you already have instead of making another one.</li>
+      <li><strong>Need a new one?</strong> On the Render Dashboard choose <strong>New</strong>, then <strong>Postgres</strong>, pick the Free plan, and choose the <strong>same region</strong> as your web service.</li>
+      <li><strong>Copy two URLs.</strong> The <strong>Internal Database URL</strong> goes in your Render Web Service under <strong>Environment</strong> as <code>DATABASE_URL</code>. The <strong>External Database URL</strong> goes in a <code>.env</code> file on your computer for local testing.</li>
+      <li><strong>Keep the secret secret.</strong> Your <code>.gitignore</code> must list <code>.env</code> before your first commit. The database URL holds your password, so it never goes in code, Canvas, a screenshot, or your slide deck.</li>
+    </ol>
+    <p><a href="https://render.com/docs/postgresql-creating-connecting" target="_blank" rel="noopener">Render docs: Create and Connect to Render Postgres<span class="sr-only"> (opens in a new tab)</span></a></p>
+
+    <div class="warn">
+      <p><strong>Watch out:</strong> A free Render Postgres database expires 30 days after you create it, and Render deletes it 14 days after that unless you upgrade. Take your CRUD and &ldquo;data that survives&rdquo; screenshots as soon as they work, so your slide deck has proof even if the database is gone by grading time. <a href="https://render.com/docs/free" target="_blank" rel="noopener">Render free plan limits<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+
+    <h2>The code: one pool, parameterized queries</h2>
+    <p>This is the real connection code from this site&rsquo;s <code>db.js</code>. Yours should look almost the same.</p>
+    <span class="code-file">db.js</span>
+    <pre tabindex="0"><code>const url = process.env.DATABASE_URL;
+
+// On Render (process.env.RENDER is set) the Internal URL needs no SSL.
+// Anywhere else we use the External URL, and Render requires SSL there.
+const pool = url
+  ? new pg.Pool({
+      connectionString: url,
+      ssl: process.env.RENDER ? false : { rejectUnauthorized: false },
+      connectionTimeoutMillis: 5000,
+    })
+  : null;</code></pre>
+    <ul class="checklist">
+      <li>One file creates the only pool. Every other file imports <code>query</code> from it.</li>
+      <li>Create your table with <code>CREATE TABLE IF NOT EXISTS</code> when the server starts.</li>
+      <li>Values always travel in the values array as <code>$1</code>, <code>$2</code>, and so on. Never paste them into the SQL.</li>
+      <li>If the database is down, the server still starts, and pages that don&rsquo;t need data keep working.</li>
+    </ul>
+
+    <h2>CRUD routes</h2>
+    <p>Your routes follow the REST pattern from Lab 13. Here is how this site&rsquo;s self-grader does it:</p>
+    <div class="table-wrap"><table>
+      <caption class="sr-only">This site's CRUD routes</caption>
+      <thead><tr><th scope="col">Action</th><th scope="col">Method and path</th><th scope="col">Success</th><th scope="col">SQL</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Create</strong> your scores</td><td><code>POST /api/grades</code></td><td>201 Created</td><td><code>INSERT</code></td></tr>
+        <tr><td><strong>Read</strong> class averages</td><td><code>GET /api/stats</code></td><td>200 OK</td><td><code>SELECT AVG(...)</code></td></tr>
+        <tr><td><strong>Read</strong> your scores</td><td><code>GET /api/grades/:id</code></td><td>200 OK</td><td><code>SELECT</code></td></tr>
+        <tr><td><strong>Update</strong> your scores</td><td><code>PUT /api/grades/:id</code></td><td>200 OK</td><td><code>UPDATE</code></td></tr>
+        <tr><td><strong>Delete</strong> your scores</td><td><code>DELETE /api/grades/:id</code></td><td>204 No Content</td><td><code>DELETE</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>Bad input gets a <strong>400</strong> that says what was wrong, and an id that does not exist gets a <strong>404</strong>. Here is the delete handler:</p>
+    <span class="code-file">grades.js</span>
+    <pre tabindex="0"><code>// DELETE /api/grades/:id : remove your saved scores (Delete), needs your edit key
+export async function deleteGrade(req, res) {
+  const id = readId(req, res); if (id === null) return;
+  const key = readKey(req, res); if (key === null) return;
+  const result = await query(&#x27;DELETE FROM self_grades WHERE id = $1 AND edit_key = $2&#x27;, [id, key]);
+  if (result.rowCount === 0) return res.status(404).json({ error: &#x27;No saved scores match that id and key.&#x27; });
+  res.status(204).end();
+}</code></pre>
+
+    <h2>Prove your data survives</h2>
+    <p>This is your evidence for the <strong>Database: data that survives</strong> slide.</p>
+    <ol>
+      <li>On your <strong>live</strong> site, save a record. Take a screenshot.</li>
+      <li>On Render, open your Web Service and choose <strong>Manual Deploy</strong>, then <strong>Deploy latest commit</strong>.</li>
+      <li>When the deploy is live, refresh your site. The record is still there. Take the second screenshot.</li>
+    </ol>
+    <p>A redeploy wipes everything in the server&rsquo;s memory and files. Only the database keeps it. Want to see it here? Save scores on the <a href="/self-grader">self-grader</a>, then check the count on the <a href="/api/health">status page</a> after the next deploy.</p>
+
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>APC 440 Web Development. An example final project by Dan Rhode, built with Node.js, Express, and Render Postgres.</p>
+      <p>Is the back end awake? <a href="/api/health">Check the server and database status</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

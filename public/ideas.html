@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick an idea | APC 440 Final Project Guide</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="/"><span aria-hidden="true">&#9728;&#65039;</span> APC 440 <span>Final Project Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/ideas" aria-current="page">Ideas</a></li>
+        <li><a href="/front-end">Front end</a></li>
+        <li><a href="/claude">Claude</a></li>
+        <li><a href="/react">React</a></li>
+        <li><a href="/database">Database</a></li>
+        <li><a href="/self-grader">Self-grader</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <p class="kicker">Step 1</p>
+    <h1>Pick an idea</h1>
+    <p class="lead">The best final projects solve a small problem you or someone you know really has. Pick something you care about and can finish in about ten days.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin-top:0">The right size</h2>
+        <ul class="checklist">
+          <li>Two to four pages</li>
+          <li>One database table you create, read, update, and delete</li>
+          <li>One public API, if your idea has a natural fit</li>
+          <li>Something you can show off in a video of 1 to 5 minutes</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">Too big for ten days</h2>
+        <ul class="crosslist">
+          <li>User accounts, logins, or passwords</li>
+          <li>Taking payments or storing card numbers</li>
+          <li>Real-time chat or multiplayer games</li>
+          <li>Anything that stores private details about real people</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>Test your idea in five questions.</strong> These also become your slides for objectives 3 and 4.</p>
+      <ol>
+        <li>Can you describe it in one sentence?</li>
+        <li>Who will use it? Is there a user who needs something different, like a screen reader user or someone on a phone only?</li>
+        <li>What data does it save, and what can people do to that data?</li>
+        <li>Could a spreadsheet or a Google Form do the job instead? If so, what makes a web app better?</li>
+        <li>Can you finish a working version by the end of Module 14?</li>
+      </ol>
+    </div>
+
+    <div class="tip">
+      <p><strong>Good to know:</strong> Already built the weather app? You can grow it into your final project. Add a back end with a database (for example, saved favorite cities), and you have evidence for objective 6 from both a database and an external API.</p>
+    </div>
+
+    <p>Looking for a free API to pair with your idea? <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo<span class="sr-only"> (opens in a new tab)</span></a> needs no key for non-commercial use, and the <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">public-apis list on GitHub<span class="sr-only"> (opens in a new tab)</span></a> collects hundreds more. Check that an API is free and needs no secret key before you build around it.</p>
+
+    <section class="idea-group" aria-labelledby="g0"><h2 id="g0">Cooking and food</h2><div class="grid"><div class="idea"><h3>Recipe box</h3><p>Save the recipes your family actually makes, tag them, and rate them after you cook.</p><p class="meta"><strong>Data you save:</strong> recipes, tags, ratings</p><p class="meta"><strong>Stretch:</strong> scale a recipe up or down for more servings</p></div><div class="idea"><h3>Weekly meal planner</h3><p>Plan the week&rsquo;s dinners and turn them into a grocery list.</p><p class="meta"><strong>Data you save:</strong> meals by day, grocery items</p><p class="meta"><strong>Stretch:</strong> check items off at the store on your phone</p></div><div class="idea"><h3>Potluck sign-up</h3><p>Guests claim a dish so you don&rsquo;t end up with six bags of chips.</p><p class="meta"><strong>Data you save:</strong> events, dishes, who is bringing what (first names only)</p></div></div></section>
+    <section class="idea-group" aria-labelledby="g1"><h2 id="g1">Gaming</h2><div class="grid"><div class="idea"><h3>Game backlog tracker</h3><p>Track what you are playing, what is next, and what you finished.</p><p class="meta"><strong>Data you save:</strong> games, status, hours, rating</p></div><div class="idea"><h3>Board game night scorekeeper</h3><p>Log each game night and keep a running leaderboard.</p><p class="meta"><strong>Data you save:</strong> games played, scores, dates</p></div><div class="idea"><h3>Tournament bracket</h3><p>Run a small bracket for a game night or a gaming club.</p><p class="meta"><strong>Data you save:</strong> players or teams, matches, winners</p></div></div></section>
+    <section class="idea-group" aria-labelledby="g2"><h2 id="g2">Weather and the outdoors</h2><div class="grid"><div class="idea"><h3>Should I mow today?</h3><p>Combine the forecast with your own rules (no rain for a day, not too hot) to pick the best day for a chore.</p><p class="meta"><strong>Data you save:</strong> your rules and past chore dates</p><p class="meta"><strong>Stretch:</strong> the Open-Meteo API you used in the weather app</p></div><div class="idea"><h3>Garden planting log</h3><p>Track what you planted, when, and how it grew, with the frost forecast on the same page.</p><p class="meta"><strong>Data you save:</strong> plants, dates, notes</p><p class="meta"><strong>Stretch:</strong> Open-Meteo for low temperatures</p></div><div class="idea"><h3>Fishing or hiking log</h3><p>Record where you went, what you saw, and what the weather was like.</p><p class="meta"><strong>Data you save:</strong> trips, locations, notes</p><p class="meta"><strong>Stretch:</strong> save the weather with each trip</p></div></div></section>
+    <section class="idea-group" aria-labelledby="g3"><h2 id="g3">Small business promotion</h2><div class="grid"><div class="idea"><h3>Side business landing page</h3><p>A one-stop page for a lawn care, baking, photography, or repair business, with a request form.</p><p class="meta"><strong>Data you save:</strong> quote or appointment requests</p><p class="meta"><strong>Stretch:</strong> an admin page that marks requests done</p></div><div class="idea"><h3>Class or event sign-up</h3><p>Let customers sign up for a workshop, lesson, or open house, with a seat limit.</p><p class="meta"><strong>Data you save:</strong> events, sign-ups, seats left</p></div><div class="idea"><h3>Menu and daily specials</h3><p>A restaurant, food truck, or coffee shop menu the owner updates without editing code.</p><p class="meta"><strong>Data you save:</strong> menu items, prices, today&rsquo;s specials</p></div></div></section>
+    <section class="idea-group" aria-labelledby="g4"><h2 id="g4">A portfolio about you</h2><div class="grid"><div class="idea"><h3>Developer portfolio</h3><p>Show your best course projects with screenshots, links, and what you learned.</p><p class="meta"><strong>Data you save:</strong> projects, skills, contact messages</p></div><div class="idea"><h3>Learning journal</h3><p>A public log of what you are learning on your way to a computing degree.</p><p class="meta"><strong>Data you save:</strong> entries, topics, dates</p></div><div class="idea"><h3>Skills and certifications tracker</h3><p>Show the skills and certifications you have and the ones you are working toward.</p><p class="meta"><strong>Data you save:</strong> skills, status, target dates</p></div></div></section>
+    <section class="idea-group" aria-labelledby="g5"><h2 id="g5">Work and career</h2><div class="grid"><div class="idea"><h3>Job application tracker</h3><p>Track applications, interviews, and follow-ups in one place.</p><p class="meta"><strong>Data you save:</strong> companies, roles, status, next step</p></div><div class="idea"><h3>Certification study planner</h3><p>Break a certification into topics and track study sessions.</p><p class="meta"><strong>Data you save:</strong> topics, sessions, confidence ratings</p></div><div class="idea"><h3>Team lunch or shift board</h3><p>A simple board for a team to post lunch orders or open shifts, with no real names needed.</p><p class="meta"><strong>Data you save:</strong> posts, dates, status</p></div></div></section>
+    <section class="idea-group" aria-labelledby="g6"><h2 id="g6">Home and family</h2><div class="grid"><div class="idea"><h3>Chore chart</h3><p>Assign chores, mark them done, and see the week at a glance.</p><p class="meta"><strong>Data you save:</strong> chores, who, done or not</p></div><div class="idea"><h3>Home maintenance log</h3><p>Remember when you last changed the furnace filter or rotated the tires.</p><p class="meta"><strong>Data you save:</strong> tasks, last done, how often</p></div><div class="idea"><h3>Kids&rsquo; reading log</h3><p>Kids log books and minutes read, with a running total.</p><p class="meta"><strong>Data you save:</strong> books, minutes, dates (first names only)</p></div><div class="idea"><h3>Pet care tracker</h3><p>Vet visits, feeding schedule, and medicine reminders for your pets.</p><p class="meta"><strong>Data you save:</strong> pets, visits, schedule</p></div></div></section>
+    <section class="idea-group" aria-labelledby="g7"><h2 id="g7">Hobbies and community</h2><div class="grid"><div class="idea"><h3>Book club picks</h3><p>Members suggest books, vote, and rate the ones you read.</p><p class="meta"><strong>Data you save:</strong> books, votes, ratings</p></div><div class="idea"><h3>Volunteer hours log</h3><p>Track volunteer hours for a club, church, or school group.</p><p class="meta"><strong>Data you save:</strong> events, hours, dates</p></div><div class="idea"><h3>Car or bike maintenance log</h3><p>Track oil changes, repairs, and costs for each vehicle.</p><p class="meta"><strong>Data you save:</strong> vehicles, service dates, costs</p></div><div class="idea"><h3>Local events board</h3><p>A small community calendar for a town, club, or neighborhood.</p><p class="meta"><strong>Data you save:</strong> events, dates, places</p></div></div></section>
+    <section class="idea-group" aria-labelledby="g8"><h2 id="g8">Learning and study</h2><div class="grid"><div class="idea"><h3>Flashcard study app</h3><p>Make decks, quiz yourself, and track which cards you keep missing.</p><p class="meta"><strong>Data you save:</strong> decks, cards, results</p></div><div class="idea"><h3>Vocabulary builder</h3><p>Learn words for a new language or a new field, with your own example sentences.</p><p class="meta"><strong>Data you save:</strong> words, meanings, examples</p></div><div class="idea"><h3>Course countdown</h3><p>Track assignments and due dates across your classes.</p><p class="meta"><strong>Data you save:</strong> classes, assignments, due dates, done or not</p></div></div></section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>APC 440 Web Development. An example final project by Dan Rhode, built with Node.js, Express, and Render Postgres.</p>
+      <p>Is the back end awake? <a href="/api/health">Check the server and database status</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

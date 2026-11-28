@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-grader | APC 440 Final Project Guide</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="/"><span aria-hidden="true">&#9728;&#65039;</span> APC 440 <span>Final Project Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/ideas">Ideas</a></li>
+        <li><a href="/front-end">Front end</a></li>
+        <li><a href="/claude">Claude</a></li>
+        <li><a href="/react">React</a></li>
+        <li><a href="/database">Database</a></li>
+        <li><a href="/self-grader" aria-current="page">Self-grader</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <p class="kicker">Step 6</p>
+    <h1>Self-grader</h1>
+    <p class="lead">Practice scoring your project with the same rubric that is on the last slide of your slide deck. Save your scores to see how you compare with everyone else who has used this page.</p>
+
+    <div class="note">
+      <p><strong>56 points are possible, but only 50 are recorded.</strong> Extra credit is not allowed. Objectives 1, 7, and 8 are worth the most because they are the heart of this course. Earning more than 50 means you can skip an objective and still get full credit.</p>
+    </div>
+
+    <div class="tip">
+      <p><strong>Private by design:</strong> this page never asks for your name, and it does not use logins or store your IP address. It saves only your scores, the time you saved them, and a random key that lets this browser update or delete your entry. These are practice scores. Your real score is the one on your slide deck.</p>
+    </div>
+
+    <form id="grader-form" aria-describedby="grader-help">
+      <p id="grader-help">Pick a score for each row. Choose 0 for anything you skipped.</p>
+      <div class="table-wrap">
+        <table class="grader-table">
+          <caption class="sr-only">Self-grading rubric</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Course objective</th>
+              <th scope="col">Evidence slide</th>
+              <th scope="col">Possible</th>
+              <th scope="col">My score</th>
+            </tr>
+          </thead>
+          <tbody id="grader-rows">
+            <tr><td colspan="5">Loading the rubric...</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="total-row"><td></td><td colspan="2">Total points</td><td class="points" id="possible-total">56</td><td class="my-score" id="my-total">0</td></tr>
+            <tr class="total-row"><td></td><td colspan="2">Recorded score (the smaller of your total or 50)</td><td class="points">50</td><td class="my-score" id="my-recorded">0</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="button-row">
+        <button type="submit" class="button" id="save-button">Save my scores and compare</button>
+        <button type="button" class="button alt" id="compare-button">Just show class results</button>
+        <button type="button" class="button danger" id="delete-button" hidden>Delete my saved scores</button>
+      </div>
+      <p class="status-msg" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">How you compare</h2>
+      <div class="score-box">
+        <div class="stat"><span class="label">People who saved scores</span><span class="value" id="stat-count">0</span><span class="sub">all time</span></div>
+        <div class="stat"><span class="label">Class average total</span><span class="value" id="stat-avg-total">0</span><span class="sub">out of 56 possible</span></div>
+        <div class="stat"><span class="label">Class average recorded</span><span class="value" id="stat-avg-recorded">0</span><span class="sub">out of 50</span></div>
+        <div class="stat"><span class="label">Your recorded score</span><span class="value" id="stat-mine">not saved</span><span class="sub" id="stat-mine-sub">save to compare</span></div>
+      </div>
+      <div class="table-wrap">
+        <table class="grader-table">
+          <caption class="sr-only">Your score compared with the class average for each row</caption>
+          <thead><tr><th scope="col">#</th><th scope="col">Evidence slide</th><th scope="col">You</th><th scope="col">Class average</th></tr></thead>
+          <tbody id="compare-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2>CRUD in action</h2>
+    <p>Every request this page sends to the server shows up here, with its method, path, and HTTP status. Save, change a score and save again, then delete, and you will see all four letters of CRUD.</p>
+    <ul class="request-log" id="request-log" aria-label="Requests sent by this page">
+      <li>No requests yet.</li>
+    </ul>
+
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>APC 440 Web Development. An example final project by Dan Rhode, built with Node.js, Express, and Render Postgres.</p>
+      <p>Is the back end awake? <a href="/api/health">Check the server and database status</a>.</p>
+    </div>
+  </footer>
+  <script src="/js/self-grader.js" type="module"></script>
+</body>
+</html>

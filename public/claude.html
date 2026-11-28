@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work with Claude | APC 440 Final Project Guide</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="/"><span aria-hidden="true">&#9728;&#65039;</span> APC 440 <span>Final Project Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/ideas">Ideas</a></li>
+        <li><a href="/front-end">Front end</a></li>
+        <li><a href="/claude" aria-current="page">Claude</a></li>
+        <li><a href="/react">React</a></li>
+        <li><a href="/database">Database</a></li>
+        <li><a href="/self-grader">Self-grader</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <p class="kicker">Step 3</p>
+    <h1>Work with Claude</h1>
+    <p class="lead">Claude Code is your teammate for this project, and you are the lead developer. You set the rules, give clear directions, and check the work.</p>
+
+    <h2>Your CLAUDE.md: the rules Claude reads every time</h2>
+    <p>CLAUDE.md is a plain text file in the top folder of your project. Claude Code reads it at the start of every session, so the rules you put there apply to every prompt you give. You maintained one through the React and Node modules. Your final project needs its own.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Option 1: let Claude draft it</h3>
+        <p>In Claude Code, run <code>/init</code> to generate a starting CLAUDE.md. Claude reads your project and writes down what it finds. <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code docs on CLAUDE.md<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+      <div class="card">
+        <h3>Option 2: ask for one with your rules</h3>
+        <pre class="prompt" tabindex="0"><code>Write a CLAUDE.md for this project. It is a recipe box site for APC 440: Node.js 24, Express 5, and pg only, ES modules, Render Postgres, plain CSS. Include sections for Stack, Pages, API endpoints, Database, Errors, Accessibility, and "Before reporting completion." Keep it under 80 lines. Do not change any other file.</code></pre>
+      </div>
+    </div>
+    <div class="note">
+      <p><strong>Either way, read it and edit it yourself.</strong> A CLAUDE.md is only as good as its rules. Make sure it has:</p>
+      <ul class="checklist">
+        <li>Your stack, and a rule against adding packages without asking</li>
+        <li>The exact names of your files, routes, and database table</li>
+        <li>Database rules: the URL comes only from <code>process.env.DATABASE_URL</code>, and queries use <code>$1</code> placeholders only</li>
+        <li>Accessibility rules: labels, alt text, keyboard use, 5:1 contrast, no meaning in color alone</li>
+        <li>&ldquo;Before reporting completion&rdquo;: start the server, test every changed route, and list the files that changed</li>
+      </ul>
+      <p>This site&rsquo;s own CLAUDE.md is in its GitHub repository. Borrow from it.</p>
+    </div>
+
+    <h2>Prompts that work</h2>
+    <p>Every prompt in the course used the same three parts. Keep using them:</p>
+    <ul>
+      <li><strong>Goal:</strong> what changes, in plain words</li>
+      <li><strong>Use these names:</strong> the names later code depends on</li>
+      <li><strong>Not yet:</strong> what to leave alone, and what must keep working</li>
+    </ul>
+    <p>Here are six to adapt to your own project. Swap &ldquo;recipe&rdquo; for whatever your site is about.</p>
+    <div class="grid wide"><div class="card"><h3>Start the project</h3><pre class="prompt" tabindex="0"><code>Goal: Set up an Express 5 site for my project, a recipe box where family members save recipes and rate them. Serve public/ with express.static, add a home page and a 404 page, and listen on process.env.PORT with 3000 as the fallback.
+
+Use these names: server.js, public/index.html, public/styles.css.
+
+Not yet: No database and no other pages.</code></pre></div><div class="card"><h3>Add the database table and CRUD routes</h3><pre class="prompt" tabindex="0"><code>Goal: Add a recipes table and REST routes, following the Database section of CLAUDE.md. Columns: id, title, ingredients, steps, rating (1 to 5), created_at. Routes: GET /api/recipes, GET /api/recipes/:id, POST, PUT, and DELETE. Bad input is a 400 that says what was wrong.
+
+Use these names: db.js, recipes.js, listRecipes, getRecipe, createRecipe, updateRecipe, deleteRecipe.
+
+Not yet: No login. The home page must keep working.</code></pre></div><div class="card"><h3>Build a page that uses the API</h3><pre class="prompt" tabindex="0"><code>Goal: Build public/recipes.html with a form to add a recipe and a list of saved recipes with Edit and Delete buttons. Show anything a visitor typed with textContent, never innerHTML.
+
+Use these names: public/js/recipes-page.js.
+
+Not yet: No search or filters.</code></pre></div><div class="card"><h3>Check accessibility</h3><pre class="prompt" tabindex="0"><code>Goal: Review every page in public/ for accessibility. Check heading order, labels on every input, alt text, keyboard use, and 5:1 text contrast. List each problem you find before you change anything.
+
+Not yet: Do not change the layout or colors without asking me.</code></pre></div><div class="card"><h3>Test before you trust</h3><pre class="prompt" tabindex="0"><code>Goal: Start the server and test every /api/recipes route with curl, including bad input (an empty title, a rating of 9, an id of abc). Show me each request, its status code, and its body, then stop the server. Do not change any code in this step.</code></pre></div><div class="card"><h3>Explain it so you can defend it</h3><pre class="prompt" tabindex="0"><code>Goal: Explain recipes.js to me line by line in plain words, as if I am presenting it. Point out anything that could fail on Render but work on my computer. Do not change any code.</code></pre></div></div>
+
+    <h2>When Claude gets it wrong</h2>
+    <p>Claude writes a lot of good code quickly, but it is not always right. Catching a mistake and fixing it is exactly what objective 8 asks you to show on your <strong>When Claude got it wrong</strong> slide. Here is what to watch for.</p>
+
+    <div class="table-wrap"><table>
+      <caption class="sr-only">Common Claude mistakes and how to catch them</caption>
+      <thead><tr><th scope="col">What goes wrong</th><th scope="col">How you catch it</th></tr></thead>
+      <tbody>
+        <tr><td>SQL built by pasting text together instead of <code>$1</code> placeholders</td><td>Search your code for SQL inside backticks with <code>${</code>. You broke in with this in Break In, Lock It Down.</td></tr>
+        <tr><td>Visitor text shown with <code>innerHTML</code></td><td>Type <code>&lt;b&gt;hi&lt;/b&gt;</code> into your form. If it shows up bold, it is a security hole.</td></tr>
+        <tr><td>A secret in the code, or <code>.env</code> committed</td><td>Search for your database URL in the project. Check that <code>.gitignore</code> lists <code>.env</code> before your first commit.</td></tr>
+        <tr><td>Works on your computer only</td><td>Look for <code>localhost</code> in your front-end code, and for a fixed port instead of <code>process.env.PORT</code>.</td></tr>
+        <tr><td>A made-up function or package, or a package you did not ask for</td><td>Read <code>package.json</code> after every big prompt. Look up anything you do not recognize.</td></tr>
+        <tr><td>&ldquo;All tests pass&rdquo; without running anything</td><td>Run it yourself. Click every button and try bad input on purpose.</td></tr>
+        <tr><td>Working code quietly deleted or rewritten</td><td>Run <code>git diff</code> before you commit, and read what changed.</td></tr>
+        <tr><td>Missing labels, missing alt text, or low contrast</td><td>Run Lighthouse and try your site with only the keyboard.</td></tr>
+        <tr><td>Biased or careless content: sample users with the same kind of name, US-only date formats, or text that assumes every user is the same</td><td>Read every word on your pages as if you were each of your users.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="margin-top:1.5rem">One you will probably see</h3>
+    <span class="code-file">WRONG: the value is pasted into the SQL</span>
+    <pre tabindex="0"><code>const result = await query(`SELECT * FROM recipes WHERE id = ${req.params.id}`);</code></pre>
+    <span class="code-file">FIXED: the value travels separately as $1</span>
+    <pre tabindex="0"><code>const result = await query('SELECT * FROM recipes WHERE id = $1', [req.params.id]);</code></pre>
+
+    <div class="tip">
+      <p><strong>Good to know:</strong> The moment you catch a mistake, take a screenshot of the bad code before you fix it. That screenshot is your evidence for objective 8, and it is hard to recreate later.</p>
+    </div>
+
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>APC 440 Web Development. An example final project by Dan Rhode, built with Node.js, Express, and Render Postgres.</p>
+      <p>Is the back end awake? <a href="/api/health">Check the server and database status</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

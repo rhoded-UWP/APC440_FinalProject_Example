@@ -1,0 +1,19 @@
+{
+  "name": "apc440-final-project-guide",
+  "version": "1.0.0",
+  "description": "APC 440 final project guide: idea starters, build reminders, and a self-grader backed by Render Postgres.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  },
+  "license": "MIT"
+}

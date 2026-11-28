@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build the front end and go live | APC 440 Final Project Guide</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="/"><span aria-hidden="true">&#9728;&#65039;</span> APC 440 <span>Final Project Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/ideas">Ideas</a></li>
+        <li><a href="/front-end" aria-current="page">Front end</a></li>
+        <li><a href="/claude">Claude</a></li>
+        <li><a href="/react">React</a></li>
+        <li><a href="/database">Database</a></li>
+        <li><a href="/self-grader">Self-grader</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <p class="kicker">Step 2</p>
+    <h1>Build the front end and go live</h1>
+    <p class="lead">Everything you need for the front end, you already practiced in Modules 1 to 7. Here is the short version, plus the steps to get your site live on Render.</p>
+
+    <h2>Reminders from the first half of the course</h2>
+    <div class="grid">
+      <div class="card">
+        <p><span class="pill">Module 2</span></p>
+        <h3>Semantic HTML</h3>
+        <p>Use <code>header</code>, <code>nav</code>, <code>main</code>, and <code>footer</code>. One <code>h1</code> per page, and headings in order.</p>
+        <p><a href="https://www.w3schools.com/html/default.asp" target="_blank" rel="noopener">W3Schools HTML tutorial<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+      <div class="card">
+        <p><span class="pill">Module 3</span></p>
+        <h3>Accessible forms</h3>
+        <p>Every input gets a <code>label</code> with a matching <code>for</code>. Buttons say what they do: &ldquo;Save recipe,&rdquo; not &ldquo;Click here.&rdquo;</p>
+        <p><a href="https://www.w3schools.com/html/html_forms.asp" target="_blank" rel="noopener">W3Schools HTML forms<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+      <div class="card">
+        <p><span class="pill">Modules 4 and 5</span></p>
+        <h3>CSS and responsive layout</h3>
+        <p>Start mobile-first, then add media queries for wider screens. Flexbox for rows of things, Grid for whole layouts.</p>
+        <p><a href="https://www.w3schools.com/css/default.asp" target="_blank" rel="noopener">W3Schools CSS tutorial<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+      <div class="card">
+        <p><span class="pill">Module 6</span></p>
+        <h3>JavaScript and the DOM</h3>
+        <p>Use <code>addEventListener</code> for clicks and form submits. Show anything a visitor typed with <code>textContent</code>, never <code>innerHTML</code>.</p>
+        <p><a href="https://www.w3schools.com/js/default.asp" target="_blank" rel="noopener">W3Schools JavaScript tutorial<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+
+    <h2>Tips that made it go all semester</h2>
+    <ul class="checklist">
+      <li><strong>Commit small and often.</strong> Every time something works, commit. If Claude breaks it later, you can always go back.</li>
+      <li><strong>Run it locally first.</strong> <code>npm run dev</code> in one terminal, Claude Code in another, and git in a third.</li>
+      <li><strong>Check phone width early.</strong> DevTools device mode (Ctrl + Shift + M, or Cmd + Shift + M on a Mac) shows your site at phone size.</li>
+      <li><strong>Check accessibility as you go.</strong> Alt text on images, labels on inputs, 5:1 contrast, and everything works with the keyboard alone.</li>
+      <li><strong>Run Lighthouse on your live site.</strong> Your scores make great evidence for objective 5. <a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank" rel="noopener">How to run Lighthouse<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><strong>Save evidence as you build.</strong> Screenshot your code and DevTools the moment something works. Do not wait for the night before.</li>
+    </ul>
+
+    <h2>Go live: GitHub to Render</h2>
+    <p>Your site needs a server for its back end, so it goes on Render as a <strong>Web Service</strong>, the same way Learn Node on Node did.</p>
+    <ol>
+      <li><strong>Put your project on GitHub.</strong> In VS Code, use <strong>Publish to GitHub</strong>, or create a repository on github.com and push to it. Make sure <code>.gitignore</code> lists <code>node_modules/</code> and <code>.env</code>.</li>
+      <li><strong>Commit your package-lock.json.</strong> Render&rsquo;s build runs <code>npm ci</code>, which needs it.</li>
+      <li><strong>Create the Web Service.</strong> On your Render Dashboard, choose <strong>New</strong>, then <strong>Web Service</strong>, and connect your GitHub repository.</li>
+      <li><strong>Fill in the settings.</strong>
+        <div class="table-wrap"><table>
+          <caption class="sr-only">Render Web Service settings</caption>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><td>Language</td><td>Node</td></tr>
+            <tr><td>Build Command</td><td><code>npm ci</code></td></tr>
+            <tr><td>Start Command</td><td><code>npm start</code></td></tr>
+            <tr><td>Instance Type</td><td>Free</td></tr>
+            <tr><td>Environment</td><td><code>DATABASE_URL</code> set to your database&rsquo;s Internal URL, if your site uses a database (see <a href="/database">Database</a>)</td></tr>
+          </tbody>
+        </table></div>
+      </li>
+      <li><strong>Deploy.</strong> Watch the log. When it says your service is live, click the link that ends in <strong>.onrender.com</strong>.</li>
+      <li><strong>Push to update.</strong> Every <code>git push</code> to your main branch redeploys the site on its own.</li>
+    </ol>
+
+    <div class="tip">
+      <p><strong>Good to know:</strong> A free Render web service goes to sleep after 15 minutes with no visitors. The next visit wakes it up in about a minute, so open your own site before you record your video or share your link.</p>
+    </div>
+
+    <h2>When it works locally but not on Render</h2>
+    <div class="table-wrap"><table>
+      <caption class="sr-only">Common Render problems and fixes</caption>
+      <thead><tr><th scope="col">What you see</th><th scope="col">What to check</th></tr></thead>
+      <tbody>
+        <tr><td>Build failed: <code>npm ci</code> error</td><td>Is <code>package-lock.json</code> committed and pushed?</td></tr>
+        <tr><td>Deploy hangs, then times out</td><td>Does the server listen on <code>process.env.PORT</code>? Render sets the port, not you.</td></tr>
+        <tr><td>Pages work, but data does not</td><td>Is <code>DATABASE_URL</code> set in the Render Environment settings, using the Internal URL?</td></tr>
+        <tr><td>Your page calls <code>localhost:3000</code></td><td>Use a path that starts with a slash, like <code>/api/items</code>, so it works anywhere.</td></tr>
+        <tr><td>Old version still showing</td><td>Did you push? Check the latest deploy in the Render Events list, then refresh with Ctrl + Shift + R.</td></tr>
+      </tbody>
+    </table></div>
+
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>APC 440 Web Development. An example final project by Dan Rhode, built with Node.js, Express, and Render Postgres.</p>
+      <p>Is the back end awake? <a href="/api/health">Check the server and database status</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

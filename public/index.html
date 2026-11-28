@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APC 440 Final Project Guide</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="/"><span aria-hidden="true">&#9728;&#65039;</span> APC 440 <span>Final Project Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="/" aria-current="page">Home</a></li>
+        <li><a href="/ideas">Ideas</a></li>
+        <li><a href="/front-end">Front end</a></li>
+        <li><a href="/claude">Claude</a></li>
+        <li><a href="/react">React</a></li>
+        <li><a href="/database">Database</a></li>
+        <li><a href="/self-grader">Self-grader</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="kicker">Modules 14 and 15</p>
+      <h1 id="hero-title">Your final project, step by step</h1>
+      <p class="lead">Build a website of your own choosing, then prove it meets the course objectives. This guide walks you through every step, from picking an idea to scoring yourself on the rubric.</p>
+      <p>This site is also my own final project. It has a front end, an Express server, a Render Postgres database, and an external API, so I use it as the worked example in the videos and the slide deck.</p>
+      <p><a class="button" href="/ideas">Start with an idea</a> <a class="button alt" href="/downloads/APC440_Final_Project_Template.pptx">Download the slide deck template</a></p>
+    </section>
+
+    <h2>Six steps to a finished project</h2>
+    <ol class="steps">
+      <li><span class="num" aria-hidden="true">1</span><a href="/ideas">Pick an idea</a><p>Idea starters for cooking, gaming, weather, small business, portfolios, work, home, and more. Plus a quick check that your idea is the right size.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><a href="/front-end">Build the front end and go live</a><p>Reminders from Modules 1 to 7, and the steps to put your GitHub repo live on Render.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><a href="/claude">Work with Claude</a><p>Write a strong CLAUDE.md, borrow prompts that work, and catch Claude when it gets something wrong.</p></li>
+      <li><span class="num" aria-hidden="true">4</span><a href="/react">React and APIs</a><p>Components, state, and fetching data from a public API, with a live example on the page.</p></li>
+      <li><span class="num" aria-hidden="true">5</span><a href="/database">Make your data survive</a><p>Connect Render Postgres, build CRUD routes, and prove your data lasts through a redeploy.</p></li>
+      <li><span class="num" aria-hidden="true">6</span><a href="/self-grader">Score yourself</a><p>Practice with the real rubric, save your scores anonymously, and see how you compare with the class.</p></li>
+    </ol>
+
+    <h2>What is due, and when</h2>
+    <div class="timeline">
+      <div class="card">
+        <p><span class="pill">Module 14</span></p>
+        <h3>Preview and discussion</h3>
+        <ul>
+          <li>Post the link to your site in progress in the Canvas discussion. At least some of the front end should work.</li>
+          <li>Leave feedback of at least 10 words on two classmates&rsquo; sites.</li>
+          <li>Start saving screenshots for your slide deck as you build.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p><span class="pill">Module 15</span></p>
+        <h3>Finish and prove it</h3>
+        <ul>
+          <li>Finish your site and push it live on Render.</li>
+          <li>Record an explainer video longer than 1 minute and shorter than 5 minutes, and insert it in your slide deck.</li>
+          <li>Fill in your evidence slides and the self-grading rubric, then submit the deck.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>You do not have to prove every objective.</strong> The rubric has 56 points possible, but only 50 are recorded. Skip an objective if you need to, and still earn full credit. Extra credit is not allowed.</p>
+    </div>
+
+    <h2>The 8 course objectives</h2>
+    <p>Each objective has a color and a number. You will see the same colors on your slide deck and on the self-grader.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">The 8 course objectives</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Objective</th></tr></thead>
+        <tbody>
+          <tr><td><span class="obj-num" style="background:var(--o1)">1</span></td><td>Implement full-stack web applications that integrate client-side and server-side components.</td></tr>
+          <tr><td><span class="obj-num" style="background:var(--o2)">2</span></td><td>Justify the design decisions made at each layer of a full-stack web application.</td></tr>
+          <tr><td><span class="obj-num" style="background:var(--o3)">3</span></td><td>Analyze a stated business or user problem to identify functional and non-functional requirements that account for diverse user populations.</td></tr>
+          <tr><td><span class="obj-num" style="background:var(--o4)">4</span></td><td>Evaluate whether a web application is an appropriate solution to a stated business or user problem.</td></tr>
+          <tr><td><span class="obj-num" style="background:var(--o5)">5</span></td><td>Implement established practices that mitigate common problems in web application development and deployment, including performance, accessibility, responsiveness, and maintainability.</td></tr>
+          <tr><td><span class="obj-num" style="background:var(--o6)">6</span></td><td>Implement web applications that integrate with databases and external APIs to support data retrieval, manipulation, and persistence.</td></tr>
+          <tr><td><span class="obj-num" style="background:var(--o7)">7</span></td><td>Apply AI and LLM tools to assist in the design, debugging, and testing of web applications.</td></tr>
+          <tr><td><span class="obj-num" style="background:var(--o8)">8</span></td><td>Evaluate AI-generated output for reliability, appropriateness, and potential biases before incorporating it into web applications.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>APC 440 Web Development. An example final project by Dan Rhode, built with Node.js, Express, and Render Postgres.</p>
+      <p>Is the back end awake? <a href="/api/health">Check the server and database status</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -219,6 +219,31 @@ th { background: var(--brand); color: var(--brand-ink); }
 .request-log { font-family: var(--mono); font-size: 0.9rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.75rem 0; list-style: none; max-height: 14rem; overflow-y: auto; }
 .request-log li { margin: 0.2rem 0; }
 
+/* ---------- 404 page: dark dotted stage with falling 404 pills ---------- */
+main.lost { max-width: none; padding: 0; }
+.lost-stage {
+  position: relative; overflow: hidden; min-height: max(40rem, 88vh);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--border) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--ink); text-align: center; cursor: pointer;
+}
+.lost-copy { position: relative; z-index: 1; max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem 1rem; }
+.lost-copy h1 {
+  color: var(--brand); font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 1rem;
+}
+.lost-copy p { margin: 0 0 1.25rem; font-size: 1.1rem; }
+.lost-copy .button-row { justify-content: center; }
+.lost-code { font-family: var(--mono); font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); }
+.lost-copy .lost-hint { font-size: 0.95rem; color: var(--ink-soft); }
+.pile { position: absolute; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; }
+.pile span {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--link); color: #ffffff; border-radius: 999px; font-weight: 800; letter-spacing: 0.03em;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18), 0 6px 14px rgba(22, 79, 146, 0.25);
+}
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--border); color: var(--ink-soft); font-size: 0.92rem; }
 .site-footer .inner { max-width: 62rem; margin: 0 auto; padding: 1.25rem; }

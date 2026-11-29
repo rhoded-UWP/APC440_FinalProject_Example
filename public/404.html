@@ -25,11 +25,22 @@
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" class="lost">
 
-    <h1>Page not found</h1>
-    <p class="lead">That page is not part of this guide. It may have moved, or the link has a typo.</p>
-    <p><a class="button" href="/">Back to the home page</a></p>
+    <section class="lost-stage" id="stage">
+      <div class="lost-copy" id="lost-copy">
+        <p class="lost-code">Error 404</p>
+        <h1>Something has gone wrong!</h1>
+        <p>That page is not part of this guide. It may have moved, or the link has a typo.</p>
+        <div class="button-row">
+          <a class="button" href="/">Back to the home page</a>
+          <button class="button alt" type="button" id="drop-button">Drop more 404s</button>
+        </div>
+        <p class="lost-hint">Click or tap any open space on this page to drop another one.</p>
+      </div>
+      <!-- The falling pills are decoration, so screen readers skip them. -->
+      <div class="pile" id="pile" aria-hidden="true"></div>
+    </section>
 
   </main>
   <footer class="site-footer">
@@ -38,5 +49,6 @@
       <p>Is the back end awake? <a href="/api/health">Check the server and database status</a>.</p>
     </div>
   </footer>
+  <script src="/js/404.js" type="module"></script>
 </body>
 </html>
